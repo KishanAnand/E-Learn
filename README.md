@@ -4,7 +4,7 @@ Change the app name in one place by setting the `APP_NAME` environment variable,
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 elearn/
@@ -26,7 +26,7 @@ elearn/
 
 ---
 
-## ⚙️ Setup & Run
+## Setup & Run
 
 ### 1. Install dependencies
 ```bash
@@ -38,19 +38,7 @@ pip install -r requirements.txt
 python app.py
 ```
 
-### 3. Open in browser
-```
-http://127.0.0.1:5000
-```
-
-### 4. Demo login
-| Username | Password | Role       |
-|----------|----------|------------|
-| admin    | admin123 | Instructor |
-
----
-
-## 🤖 How the ML Works
+##  How the ML Works
 
 ### Algorithm: Collaborative Filtering (User-User)
 
@@ -75,7 +63,7 @@ Click **🔁 Retrain ML** on the dashboard to retrain and save the model to `mod
 
 ---
 
-## 🗃️ Database Models
+## Database Models
 
 | Model       | Key Fields |
 |-------------|------------|
@@ -87,17 +75,17 @@ Click **🔁 Retrain ML** on the dashboard to retrain and save the model to `mod
 
 ## ✨ Features
 
-- 🔐 User authentication (register / login / logout)
-- 📤 Upload resources (PDF, PPT, DOC, TXT, MP4, images)
-- 🔍 Search & filter by subject, difficulty, keyword
-- 🤖 **ML-powered recommendations** (collaborative filtering)
-- ⭐ Rate resources (1–5 stars)
-- 👤 User profile with activity log
-- 🔁 On-demand ML retraining
+-  User authentication (register / login / logout)
+-  Upload resources (PDF, PPT, DOC, TXT, MP4, images)
+-  Search & filter by subject, difficulty, keyword
+-  **ML-powered recommendations** (collaborative filtering)
+-  Rate resources (1–5 stars)
+-  User profile with activity log
+-  On-demand ML retraining
 
 ---
 
-## 🧪 Tech Stack
+## Tech Stack
 
 | Layer     | Technology |
 |-----------|-----------|
@@ -109,7 +97,7 @@ Click **🔁 Retrain ML** on the dashboard to retrain and save the model to `mod
 
 ---
 
-## 📝 Notes for Report / Viva
+## Notes for Report / Viva
 
 - **ML Model**: User-User Collaborative Filtering using `sklearn.metrics.pairwise.cosine_similarity`
 - **Matrix**: Sparse user × resource interaction matrix, values weighted by action type
