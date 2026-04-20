@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="container">
+
+  <!-- Header -->
+  <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:2rem; flex-wrap:wrap; gap:1rem;">
+    <div>
+      <h1 style="font-family:'Syne',sans-serif; font-size:1.8rem; font-weight:800;">
+        Hello, {{ user.username }} 👋
+      </h1>
+      <p style="color:var(--muted); font-size:.92rem;">{{ user.role|capitalize }} &mdash; Discover and share learning resources</p>
+    </div>
+    <div style="display:flex; gap:.6rem;">
+      <a href="{{ url_for('upload') }}" class="btn btn-primary">+ Upload Resource</a>
+      <a href="{{ url_for('retrain') }}" class="btn btn-outline btn-sm" title="Retrain ML model">🔁 Retrain ML</a>
+    </div>
+  </div>
+
+  <!-- Stats strip -->
+  <div class="stats-strip" style="margin-bottom:2rem;">
+    <div class="stat-item">
+      <div class="val">{{ resources|length }}</div>
+      <div class="lbl">Resources</div>
+    </div>
+    <div class="stat-item">
+      <div class="val">{{ subjects|length }}</div>
+      <div class="lbl">Subjects</div>
+    </div>
+    <div class="stat-item">
+      <div class="val">{{ recommendations|length }}</div>
+      <div class="lbl">For You</div>
+    </div>
+    <div class="stat-item">
+      <div class="val" style="color:var(--accent2);">ML</div>
+      <div class="lbl">Powered</div>
+    </div>
+  </div>
+
+  <!-- ML Recommendations -->
+  {% if recommendations %}
+  <div style="margin-bottom:2.5rem;">
+    <div class="section-title" style="color:var(--accent2);">🤖 ML Recommended For You</div>
+    <div class="grid-3">
+      {% for r in recommendations %}
+        <a href="{{ url_for('resource_detail', rid=r.id) }}" class="resource-card">
+          <div style="display:flex; align-items:flex-start; gap:.8rem;">
+            <div class="filetype-icon" style="background:rgba(34,211,238,.12); color:var(--accent2);">
+              {{ r.filetype|upper if r.filetype else 'DOC' }}
+            </div>
+            <div>
+              <div class="rc-title">{{ r.title }}</div>
+              <div class="rc-meta" style="margin-top:.3rem;">
+                <span>{{ r.subject }}</span>
+                <span class="badge badge-{{ r.difficulty }}">{{ r.difficulty }}</span>
+              </div>
+            </div>
+          </div>
+          <div class="rc-foot">
+            <div class="tags">
+              {% for tag in (r.tags or '').split(',')[:3] %}
+                <span class="tag">{{ tag.strip() }}</span>
+              {% endfor %}
+            </div>
+            <span style="font-size:.75rem; color:var(--muted);">👁 {{ r.views }}</span>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Browse by subject -->
+  {% if subjects %}
+  <div style="margin-bottom:2.5rem;">
+    <div class="section-title">📚 Browse by Subject</div>
+    <div style="display:flex; flex-wrap:wrap; gap:.5rem;">
+      <a href="{{ url_for('resources') }}" class="btn btn-outline btn-sm">All</a>
+      {% for s in subjects %}
+        <a href="{{ url_for('resources', subject=s) }}" class="btn btn-outline btn-sm">{{ s }}</a>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Latest Resources -->
+  <div>
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1rem;">
+      <div class="section-title">🆕 Latest Resources</div>
+      <a href="{{ url_for('resources') }}" style="font-size:.85rem; color:var(--accent);">View all →</a>
+    </div>
+    <div class="grid-4">
+      {% for r in resources %}
+        <a href="{{ url_for('resource_detail', rid=r.id) }}" class="resource-card">
+          <div style="display:flex; align-items:center; gap:.7rem;">
+            <div class="filetype-icon">{{ r.filetype|upper if r.filetype else 'DOC' }}</div>
+            <div>
+              <div class="rc-title" style="font-size:.88rem;">{{ r.title }}</div>
+              <div class="rc-meta">{{ r.subject }}</div>
+            </div>
+          </div>
+          <div class="rc-foot">
+            <span class="badge badge-{{ r.difficulty }}">{{ r.difficulty }}</span>
+            <span style="font-size:.73rem; color:var(--muted);">⬇ {{ r.downloads }}</span>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% block title %}Profile — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width:900px;">
+
+  <div class="page-header">
+    <h1>👤 My Profile</h1>
+  </div>
+
+  <!-- User info card -->
+  <div class="card" style="padding:1.8rem; margin-bottom:2rem; display:flex; gap:1.5rem; align-items:center; flex-wrap:wrap;">
+    <div style="width:64px; height:64px; border-radius:50%; background:linear-gradient(135deg,var(--accent),var(--accent2)); display:flex; align-items:center; justify-content:center; font-family:'Syne',sans-serif; font-size:1.5rem; font-weight:800; color:#fff;">
+      {{ user.username[0]|upper }}
+    </div>
+    <div>
+      <h2 style="font-family:'Syne',sans-serif; font-size:1.4rem;">{{ user.username }}</h2>
+      <p style="color:var(--muted); font-size:.88rem;">{{ user.email }}</p>
+      <span class="badge badge-accent" style="margin-top:.4rem;">{{ user.role|capitalize }}</span>
+    </div>
+    <div style="margin-left:auto; display:flex; gap:1.5rem; text-align:center;">
+      <div>
+        <div style="font-family:'Syne',sans-serif; font-size:1.6rem; font-weight:800; color:var(--accent);">{{ my_resources|length }}</div>
+        <div style="font-size:.75rem; color:var(--muted);">Uploaded</div>
+      </div>
+      <div>
+        <div style="font-family:'Syne',sans-serif; font-size:1.6rem; font-weight:800; color:var(--accent2);">{{ interactions|length }}</div>
+        <div style="font-size:.75rem; color:var(--muted);">Interactions</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- My Uploads -->
+  <div style="margin-bottom:2.5rem;">
+    <div class="section-title">📤 My Uploads</div>
+    {% if my_resources %}
+      <div class="grid-3">
+        {% for r in my_resources %}
+          <div class="resource-card" style="position:relative;">
+            <a href="{{ url_for('resource_detail', rid=r.id) }}" style="text-decoration:none; color:inherit;">
+              <div style="display:flex; gap:.7rem; align-items:center;">
+                <div class="filetype-icon">{{ r.filetype|upper if r.filetype else 'DOC' }}</div>
+                <div>
+                  <div class="rc-title" style="font-size:.88rem;">{{ r.title }}</div>
+                  <div class="rc-meta">{{ r.subject }}</div>
+                </div>
+              </div>
+              <div class="rc-foot" style="margin-top:.6rem;">
+                <span class="badge badge-{{ r.difficulty }}">{{ r.difficulty }}</span>
+                <span style="font-size:.73rem; color:var(--muted);">👁 {{ r.views }} &nbsp; ⬇ {{ r.downloads }}</span>
+              </div>
+            </a>
+            <!-- Delete button -->
+            <form method="POST" action="{{ url_for('delete_resource', rid=r.id) }}" style="margin-top:.8rem;"
+                  onsubmit="return confirm('Delete \'{{ r.title }}\'? This cannot be undone.');">
+              <button type="submit" class="btn btn-danger btn-sm" style="width:100%; justify-content:center;">
+                🗑 Delete
+              </button>
+            </form>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p style="color:var(--muted); font-size:.9rem;">You haven't uploaded anything yet. <a href="{{ url_for('upload') }}" style="color:var(--accent);">Upload now →</a></p>
+    {% endif %}
+  </div>
+
+  <!-- Recent Activity -->
+  <div>
+    <div class="section-title">🕘 Recent Activity</div>
+    {% if interactions %}
+      <div class="card" style="padding:0; overflow:hidden;">
+        <table style="width:100%; border-collapse:collapse; font-size:.88rem;">
+          <thead>
+            <tr style="background:var(--surface); color:var(--muted); font-size:.78rem; text-transform:uppercase; letter-spacing:.05em;">
+              <th style="padding:.75rem 1.2rem; text-align:left;">Resource ID</th>
+              <th style="padding:.75rem 1rem; text-align:left;">Action</th>
+              <th style="padding:.75rem 1rem; text-align:left;">Rating</th>
+              <th style="padding:.75rem 1rem; text-align:left;">Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for inter in interactions %}
+              <tr style="border-top:1px solid var(--border);">
+                <td style="padding:.7rem 1.2rem;">
+                  <a href="{{ url_for('resource_detail', rid=inter.resource_id) }}" style="color:var(--accent);">#{{ inter.resource_id }}</a>
+                </td>
+                <td style="padding:.7rem 1rem;">
+                  {% if inter.action == 'download' %}<span class="badge badge-accent">⬇ download</span>
+                  {% elif inter.action == 'rate' %}<span class="badge badge-medium">⭐ rated</span>
+                  {% else %}<span style="color:var(--muted);">👁 view</span>{% endif %}
+                </td>
+                <td style="padding:.7rem 1rem; color:var(--warn);">
+                  {{ '%.1f'|format(inter.rating) if inter.rating else '—' }}
+                </td>
+                <td style="padding:.7rem 1rem; color:var(--muted); font-size:.8rem;">
+                  {{ inter.timestamp.strftime('%b %d, %H:%M') }}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p style="color:var(--muted); font-size:.9rem;">No activity yet. Start exploring resources!</p>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}

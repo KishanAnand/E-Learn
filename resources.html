@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% block title %}Resources — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="container">
+
+  <div class="page-header">
+    <h1>📚 Resources</h1>
+    <p>Search, filter, and discover learning materials</p>
+  </div>
+
+  <!-- Search & Filter bar -->
+  <form method="GET" style="display:flex; gap:.8rem; flex-wrap:wrap; margin-bottom:2rem;">
+    <input name="q" value="{{ q }}" placeholder="Search by title or tag…" style="flex:1; min-width:220px;">
+    <select name="subject" style="min-width:160px;">
+      <option value="">All Subjects</option>
+      {% for s in subjects %}
+        <option value="{{ s }}" {{ 'selected' if subject==s }}>{{ s }}</option>
+      {% endfor %}
+    </select>
+    <select name="difficulty" style="min-width:140px;">
+      <option value="">All Levels</option>
+      <option value="easy"   {{ 'selected' if difficulty=='easy'   }}>Easy</option>
+      <option value="medium" {{ 'selected' if difficulty=='medium' }}>Medium</option>
+      <option value="hard"   {{ 'selected' if difficulty=='hard'   }}>Hard</option>
+    </select>
+    <button type="submit" class="btn btn-primary">Search</button>
+    <a href="{{ url_for('resources') }}" class="btn btn-outline">Clear</a>
+  </form>
+
+  <!-- Result count -->
+  <p style="color:var(--muted); font-size:.88rem; margin-bottom:1.2rem;">
+    {{ resources|length }} resource{{ 's' if resources|length != 1 }} found
+  </p>
+
+  {% if resources %}
+  <div class="grid-3">
+    {% for r in resources %}
+      <a href="{{ url_for('resource_detail', rid=r.id) }}" class="resource-card">
+        <div style="display:flex; align-items:flex-start; gap:.8rem;">
+          <div class="filetype-icon">{{ r.filetype|upper if r.filetype else 'DOC' }}</div>
+          <div style="flex:1; min-width:0;">
+            <div class="rc-title">{{ r.title }}</div>
+            <div class="rc-meta" style="margin-top:.3rem;">
+              <span>{{ r.subject }}</span>
+              &middot;
+              <span>{{ r.uploaded_at.strftime('%b %d') }}</span>
+            </div>
+          </div>
+        </div>
+
+        {% if r.description %}
+          <p style="font-size:.82rem; color:var(--muted); line-height:1.5;">
+            {{ r.description[:100] }}{% if r.description|length > 100 %}…{% endif %}
+          </p>
+        {% endif %}
+
+        <div class="tags">
+          {% for tag in (r.tags or '').split(',')[:4] %}
+            <span class="tag">{{ tag.strip() }}</span>
+          {% endfor %}
+        </div>
+
+        <div class="rc-foot">
+          <span class="badge badge-{{ r.difficulty }}">{{ r.difficulty }}</span>
+          <div style="display:flex; gap:.8rem; font-size:.75rem; color:var(--muted);">
+            <span>👁 {{ r.views }}</span>
+            <span>⬇ {{ r.downloads }}</span>
+          </div>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+
+  {% else %}
+    <div style="text-align:center; padding:4rem 2rem; color:var(--muted);">
+      <div style="font-size:3rem; margin-bottom:1rem;">🔍</div>
+      <p>No resources found. Try a different search or <a href="{{ url_for('upload') }}" style="color:var(--accent);">upload one</a>!</p>
+    </div>
+  {% endif %}
+
+</div>
+{% endblock %}
