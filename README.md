@@ -51,12 +51,6 @@ python app.py
 | 5    | Their interactions are aggregated (weighted by similarity) to score unseen resources |
 | 6    | Top-N resources are shown as **"ML Recommended For You"** on the dashboard |
 
-### Action Weights
-| Action   | Weight |
-|----------|--------|
-| view     | 0.3    |
-| download | 1.0    |
-| rate     | rating ÷ 5 (0.2–1.0) |
 
 ### Training
 Click **🔁 Retrain ML** on the dashboard to retrain and save the model to `model/cf_matrix.pkl`.
@@ -73,7 +67,7 @@ Click **🔁 Retrain ML** on the dashboard to retrain and save the model to `mod
 
 ---
 
-## ✨ Features
+##  Features
 
 -  User authentication (register / login / logout)
 -  Upload resources (PDF, PPT, DOC, TXT, MP4, images)
